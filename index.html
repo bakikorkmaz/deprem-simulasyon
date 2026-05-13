@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deprem Sonrası İyileşme Simülasyonu Dashboard</title>
+    <meta name="description" content="AFAD ve USGS standartlarında deprem şiddeti, yardım hızı ve kaynak dağılımına bağlı toparlanma ve iyileşme süresi simülasyonu.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="student-badge">
+                <i class="fa-solid fa-graduation-cap" style="margin-right: 6px;"></i> Baki • No: 2511317027
+            </div>
+            <h1 class="app-title gradient-text">Deprem İyileşme Simülasyonu</h1>
+            <p class="app-subtitle">
+                Farklı büyüklükteki depremlerin ardından bölgeye ulaşan arama-kurtarma hızı ve aktarılan lojistik kaynakların, toparlanma süresine etkisini analiz eden dinamik tahmin modeli.
+            </p>
+        </header>
+
+        <!-- Summary Stats Row -->
+        <section class="stats-row" aria-label="Özet İstatistikler">
+            <div class="stat-card glass-panel" id="statCardTotal">
+                <span class="stat-title">Toplam Senaryo</span>
+                <span class="stat-value" id="valTotalScenarios">26</span>
+                <i class="fa-solid fa-layer-group stat-icon"></i>
+            </div>
+            <div class="stat-card glass-panel" id="statCardAvg">
+                <span class="stat-title">Ortalama İyileşme Süresi</span>
+                <span class="stat-value" id="valAvgRecovery">--</span>
+                <i class="fa-solid fa-chart-line stat-icon"></i>
+            </div>
+            <div class="stat-card glass-panel" id="statCardCritical">
+                <span class="stat-title">Yüksek Riskli Senaryolar</span>
+                <span class="stat-value" id="valCriticalScenarios">--</span>
+                <i class="fa-solid fa-triangle-exclamation stat-icon" style="color: var(--danger);"></i>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Interactive Live Simulator -->
+            <section class="simulator-panel glass-panel" id="sectionSimulator" aria-labelledby="headingSimulator">
+                <div>
+                    <h2 class="section-title" id="headingSimulator">
+                        <i class="fa-solid fa-sliders"></i> Canlı Simülatör ve Formül Analizi
+                    </h2>
+                    
+                    <div class="controls-group">
+                        <!-- Magnitude Slider -->
+                        <div class="control-item">
+                            <div class="control-header">
+                                <label for="rangeMagnitude" class="control-label">Deprem Şiddeti (Magnitüd)</label>
+                                <span class="control-val-badge" id="lblMagnitude">7.4</span>
+                            </div>
+                            <input type="range" id="rangeMagnitude" min="4.0" max="8.0" step="0.1" value="7.4">
+                        </div>
+
+                        <!-- Aid Speed Slider -->
+                        <div class="control-item">
+                            <div class="control-header">
+                                <label for="rangeAidSpeed" class="control-label">Yardım Ulaşma Hızı</label>
+                                <span class="control-val-badge" id="lblAidSpeed">12 Saat</span>
+                            </div>
+                            <input type="range" id="rangeAidSpeed" min="6" max="72" step="1" value="12">
+                        </div>
+
+                        <!-- Resources Slider -->
+                        <div class="control-item">
+                            <div class="control-header">
+                                <label for="rangeResources" class="control-label">Kaynak Dağılım Oranı</label>
+                                <span class="control-val-badge" id="lblResources">%85</span>
+                            </div>
+                            <input type="range" id="rangeResources" min="0" max="100" step="1" value="85">
+                        </div>
+                    </div>
+
+                    <!-- Formula Box -->
+                    <div class="formula-callout">
+                        <span>Kullanılan Matematiksel İyileşme Modeli:</span>
+                        <code>recovery_time = max((M × 10) - (Res / 10) - (Aid / 5), 0)</code>
+                    </div>
+                </div>
+
+                <!-- Calculated Result Box -->
+                <div class="result-display" id="boxResult">
+                    <div class="result-label">Tahmini İyileşme Süresi</div>
+                    <div class="result-time" id="lblRecoveryTime">63.1</div>
+                    <div class="result-unit">Gün</div>
+                </div>
+            </section>
+
+            <!-- Right Column: Model Information Panel -->
+            <section class="vis-panel glass-panel" id="sectionInfo" aria-labelledby="headingInfo">
+                <h2 class="section-title" id="headingInfo">
+                    <i class="fa-solid fa-circle-info"></i> Model Hakkında
+                </h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem;">
+                    Bu simülasyon modeli, AFAD ve USGS standartlarındaki deprem lojistiği ve kurtarma hızı parametrelerine dayanmaktadır. 
+                </p>
+                <div style="background: rgba(255,255,255,0.03); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--card-border);">
+                    <h3 style="font-size: 1rem; color: var(--secondary); margin-bottom: 0.5rem;"><i class="fa-solid fa-lightbulb" style="margin-right: 6px;"></i> Easter Egg Kurgusu</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">
+                        Proje çıkış noktası olarak Python'un standart kütüphanesinde yer alan ve bir xkcd karikatürüne referans veren eğlenceli <strong>antigravity</strong> modülünden ilham alınmıştır.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Full Simulation Data Table Section -->
+        <section class="table-section glass-panel" id="sectionTable" aria-labelledby="headingTable">
+            <div class="table-header-row">
+                <h2 class="section-title" id="headingTable" style="margin-bottom: 0;">
+                    <i class="fa-solid fa-table"></i> Simülasyon Senaryoları Veri Seti
+                </h2>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="inputSearch" class="search-input" placeholder="Senaryo veya değer ara..." aria-label="Tabloda Arama Yap">
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table" id="simulationTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Senaryo Adı</th>
+                            <th scope="col">Şiddet (Magnitüd)</th>
+                            <th scope="col">Yardım Hızı (Saat)</th>
+                            <th scope="col">Kaynak Dağılımı (%)</th>
+                            <th scope="col">İyileşme Süresi (Gün)</th>
+                            <th scope="col">Risk Durumu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Loaded dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Python <strong>antigravity</strong> Easter Egg kurgusu ile güçlendirilmiş bilimsel modelleme projesi.</p>
+            <p>Veri kaynakları: <span>AFAD</span> & <span>USGS</span> • Hazırlayan: <strong>Baki</strong></p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
